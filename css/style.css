@@ -1,9 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   background-color: #f8f9fa;
   font-family: 'Open Sans', sans-serif;
+}
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #007bff;
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 0;
 }
 
 h1,
@@ -42,10 +58,15 @@ h6 {
   border-color: #0056b3;
 }
 
+header.bg-primary {
+  border-radius: 10px;
+}
+
 footer {
   background-color: #343a40;
   color: #fff;
   padding: 2rem 0;
+  border-radius: 10px 10px 0 0;
 }
 
 footer a {
@@ -76,6 +97,25 @@ footer a:hover {
   margin-right: 1rem;
 }
 
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .footer-links li {
+    display: block;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+  }
+}
+
 .expandable-section {
   cursor: pointer;
   transition: color 0.3s;
@@ -83,4 +123,49 @@ footer a:hover {
 
 .expandable-section:hover {
   color: #007bff;
+}
+
+.expandable-section i {
+  transition: transform 0.3s ease;
+  display: inline-block;
+}
+
+.expandable-section[aria-expanded="true"] i {
+  transform: rotate(180deg);
+}
+
+.loading-spinner {
+  color: #6c757d;
+  padding: 1rem;
+  text-align: center;
+}
+
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1000;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.back-to-top:hover {
+  background: #0056b3;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
 }
